@@ -5,3 +5,5 @@ __pycache__/
 catboost_info/
 .DS_Store
 *.tmp
+PROGRESS.md
+sevasense/PROGRESS.md
