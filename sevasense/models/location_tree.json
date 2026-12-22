@@ -1,0 +1,428 @@
+{
+  "Electrical Circle - I ,Bhubaneswar": {
+    "BCDD-1 ,BHUBANESWAR": {
+      "SDO 1": [
+        "BRIT COLONY",
+        "DELTA",
+        "Power House 2",
+        "UNIT 6"
+      ],
+      "SDO 2": [
+        "KARVEL NAGAR",
+        "UNIT 1",
+        "UNIT 2",
+        "UNIT 4"
+      ],
+      "SDO 3": [
+        "BOARD COLONY",
+        "SAHID NAGAR",
+        "UNIT 9 FLAT",
+        "UNIT 9 ROAD"
+      ]
+    },
+    "BCDD-2 ,BHUBANESWAR": {
+      "KHANDAGIRI": [
+        "BHARATPUR",
+        "DUMUDUMA",
+        "KALINGANAGAR",
+        "Khandagiri S/O"
+      ],
+      "NAYAPALLI": [
+        "BARAMUNDA",
+        "IRC NAYAPALLI",
+        "VSS NAGAR",
+        "XAVIER"
+      ],
+      "PERIPHERI": [
+        "BARANG",
+        "CS PUR 1",
+        "CS PUR 2",
+        "GODISAHI",
+        "KANANVIHAR"
+      ]
+    },
+    "BED,BHUBANESWAR": {
+      "RASULGARH": [
+        "KALPANA 1",
+        "KALPANA 2",
+        "LAXMISAGAR",
+        "MANCHESWAR",
+        "PHULNAKHARA",
+        "Rasulagarh S/O"
+      ],
+      "TEMPLE": [
+        "BARAGADA",
+        "DHAULI",
+        "OLD TOWN 1",
+        "OLD TOWN 2",
+        "OLD TOWN 3",
+        "UTTARA"
+      ]
+    },
+    "NED , NIMAPARA": {
+      "KAKATPUR": [
+        "ASTARANG",
+        "KAKATPUR 1",
+        "KAKATPUR 2"
+      ],
+      "NIMAPARA": [
+        "GOP",
+        "KONARK",
+        "NIMAPARA 1",
+        "NIMAPARA 2"
+      ],
+      "PIPILI": [
+        "BALAKATI",
+        "BALIPATNA",
+        "BHARATIPUR",
+        "PIPILI 1",
+        "PIPILI 2"
+      ]
+    }
+  },
+  "Electrical Circle - II ,Bhubaneswar": {
+    "BAED,BALUGAON": {
+      "BALUGAON": [
+        "BALUGAON 1",
+        "BALUGAON 2",
+        "BANAPUR 1",
+        "BANAPUR 2",
+        "NACHUNI"
+      ],
+      "TANGI": [
+        "BHUSANDPUR",
+        "KUHUDI",
+        "RANAPUR",
+        "TANGI 1",
+        "TANGI 2"
+      ]
+    },
+    "KHD , KHURDA": {
+      "BANKI": [
+        "BANKI 1",
+        "BANKI 2",
+        "BANKI 3"
+      ],
+      "BEGUNIA": [
+        "BAGHAMARI",
+        "Begunia S/O",
+        "KALAPATHAR",
+        "RAJSUNAKHALA"
+      ],
+      "JANKIA": [
+        "Jankia Sec Off",
+        "MALIPADA",
+        "NIRAKARPUR"
+      ],
+      "JATNI": [
+        "HARIRAJPUR",
+        "JANLA",
+        "JATANI 1",
+        "JATANI 2"
+      ],
+      "KHURDA": [
+        "KHURDA 1",
+        "KHURDA 2",
+        "KHURDA 3",
+        "KHURDA 4"
+      ]
+    },
+    "NAYAGARH Div": {
+      "DASPALLA": [
+        "DASPALLA",
+        "GANIA",
+        "NUAGAON"
+      ],
+      "ITAMATI": [
+        "BOLAGARH",
+        "ITAMATI 1",
+        "ITAMATI 2"
+      ],
+      "KHANDAPADA": [
+        "BHAPUR 1",
+        "BHAPUR 2",
+        "KANTILO",
+        "KHANDAPADA"
+      ],
+      "NAYAGARH Sub Div": [
+        "NAYAGARH",
+        "ODAGAON 1",
+        "ODAGAON 2",
+        "Periphery S/O",
+        "SARANAKUL 1",
+        "SARANAKUL 2"
+      ]
+    },
+    "PED,PURI": {
+      "PURI-I": [
+        "BALIAPANDA",
+        "KACHERI",
+        "PASCHIMADWAR",
+        "SWARGADWAR"
+      ],
+      "PURI-II": [
+        "BRAHMAGIRI",
+        "DELANGA",
+        "KANAS",
+        "SADAR",
+        "SUNAMUHI"
+      ],
+      "PURI-III": [
+        "CHARINALA",
+        "GHODABAZAR",
+        "POWERHOUSE",
+        "TALABANIA"
+      ],
+      "SAKHIGOPAL": [
+        "CHANDANPUR",
+        "SAKHIGOPAL-1",
+        "SAKHIGOPAL-2",
+        "SATASANKHA"
+      ]
+    }
+  },
+  "Electrical Circle,Cuttack": {
+    "AED,ATHAGADA": {
+      "ATHAGADA": [
+        "ATHAGADA 1",
+        "ATHAGADA 2",
+        "KHUNTUNI",
+        "NUAPATNA",
+        "TIGIRIA"
+      ],
+      "Narsingpur S/D": [
+        "Baramba",
+        "Kanpur",
+        "Narsingpur"
+      ]
+    },
+    "CDD-1,CUTTACK": {
+      "SUB DIVISION 01": [
+        "BUXI BAZAR",
+        "COLLEGE SQUARE",
+        "RANIHAT 1",
+        "RANIHAT 2"
+      ],
+      "SUB DIVISION 03": [
+        "CITY",
+        "GANESH GHAT",
+        "KAZI BAZAR",
+        "TOWN HALL"
+      ],
+      "SUB DIVISION 04": [
+        "CANTONMENT",
+        "CHANDINI CHOWK",
+        "TINIKONIA BAGICHA"
+      ],
+      "SUB DIVISION 06": [
+        "BIDANASI",
+        "CDA",
+        "TULSIPUR"
+      ]
+    },
+    "CDD-2,CUTTACK": {
+      "BADAMBADI": [
+        "BADAMBARI",
+        "DOLAMUNDAI",
+        "IND.ESTATE(OGP)"
+      ],
+      "JOBRA": [
+        "JAGATPUR",
+        "JOBRA",
+        "KANDARPUR",
+        "KISHORNAGAR",
+        "MAUZA"
+      ],
+      "MAHANADIVIHAR": [
+        "CHAULIAGANJ",
+        "MAHANADI VIHAR"
+      ]
+    },
+    "CED,CUTTACK": {
+      "BADACHANA": [
+        "BADACHANA",
+        "BALICHANDRAPUR",
+        "CHHATIA"
+      ],
+      "CHOUDWAR Sub Div": [
+        "CHARIBATIA",
+        "CHOUDWAR 1",
+        "CHOUDWAR 2"
+      ],
+      "GOPALPUR": [
+        "ADASPUR",
+        "BALIKUDA",
+        "GOBINDAPUR"
+      ],
+      "NIALI": [
+        "NIALI-I",
+        "NIALI-II",
+        "SITHALO"
+      ]
+    },
+    "SED , SALIPUR": {
+      "MAHANGA": [
+        "ERKANA",
+        "KOTHAPADA",
+        "Mahanga Sec Off"
+      ],
+      "N.Koili Sec Div": [
+        "ASURESWAR",
+        "N KOILI",
+        "ORIKANTA"
+      ],
+      "SALIPUR Sub Div": [
+        "BAHUGRAM",
+        "RAISUNGUDA",
+        "SALIPUR 1",
+        "SALIPUR 2"
+      ]
+    }
+  },
+  "Electrical Circle,Dhenkanal": {
+    "Angul Division": {
+      "ANGUL": [
+        "Angul No I",
+        "Angul No II",
+        "Angul No III",
+        "Bantla"
+      ],
+      "BOINDA": [
+        "Athamallik",
+        "Bamur",
+        "Boinda Sec Off"
+      ],
+      "CHENDIPADA": [
+        "Chhendipada",
+        "Jarapada",
+        "Kosala"
+      ]
+    },
+    "DED,DHENKANAL": {
+      "DHENKANAL Sub Div": [
+        "BHAPUR",
+        "DKL SEC-I",
+        "DKL SEC-II",
+        "DKL SEC-III"
+      ],
+      "GONDIA": [
+        "Gondia Sec Off",
+        "JORANDA",
+        "NIHAL PRASAD"
+      ],
+      "HINDOL ROAD": [
+        "HINDOL",
+        "Hindol Road S/O",
+        "KHAJURIAKATA"
+      ],
+      "KAMAKHYA NAGAR": [
+        "BHUBAN",
+        "K NAGAR",
+        "KALIAPANI",
+        "KANKADA HADA",
+        "M K GOLA",
+        "R N PUR"
+      ]
+    },
+    "TED ,TALCHER": {
+      "CHAINPAL": [
+        "BANARPAL",
+        "Chainpal Sec Off",
+        "MERAMANDALI"
+      ],
+      "PALLAHARA": [
+        "KHAMARA",
+        "PARBIL",
+        "Pallahara SecOff",
+        "RENGALI"
+      ],
+      "PARJANG": [
+        "PARJANG-I",
+        "PARJANG-II"
+      ],
+      "TALCHER": [
+        "HATATOTA",
+        "KANIHA",
+        "SAMALA",
+        "SOUTH BALANDA",
+        "Talcher Sec Off"
+      ]
+    }
+  },
+  "Electrical Circle,Paradeep": {
+    "JED,JAGATSINGPUR": {
+      "BALIKUDA": [
+        "BALIKUDA 1",
+        "BALIKUDA 2",
+        "NAUGAON"
+      ],
+      "JAGATSINGPUR": [
+        "DHIASAHI",
+        "J S PUR 1",
+        "J S PUR 2",
+        "MANDASAHI"
+      ],
+      "RAGHUNATHPUR": [
+        "BIRIDI",
+        "Raghunathpur S/O"
+      ]
+    },
+    "KED1,KENDRAPARA": {
+      "AUL": [
+        "Aul Sec Off",
+        "BHUINPUR",
+        "OLAVER",
+        "RAJKANIKA"
+      ],
+      "KENDRAPARA S/D": [
+        "CHHATA",
+        "DANPUR",
+        "INDUPUR",
+        "KENDRAPARA 1",
+        "KENDRAPARA 2",
+        "KENDRAPARA 3"
+      ],
+      "PATTAMUNDAI": [
+        "DANDISAHI",
+        "PATRAPUR",
+        "PATTAMUNDAI 1",
+        "PATTAMUNDAI 2",
+        "PATTAMUNDAI 3"
+      ],
+      "RAJNAGAR": [
+        "RAJNAGAR 1",
+        "RAJNAGAR 2",
+        "TALACHUA"
+      ]
+    },
+    "KED2,MARSHAGHAI": {
+      "Mahakalapada S/D": [
+        "BABAR",
+        "LUNA",
+        "MAHAKALAPADA"
+      ],
+      "Marshaghai S/D": [
+        "GARADAPUR",
+        "KORUA",
+        "MARSHAGHAI S/D",
+        "NUAPADA"
+      ]
+    },
+    "PDP,PARADEEP": {
+      "KUJANGA": [
+        "CHATUA",
+        "Kujang",
+        "RAHAMA"
+      ],
+      "PARADEEP": [
+        "BHUTAMUNDAI",
+        "Paradeep Sec Off"
+      ],
+      "TIRTOL": [
+        "ERSAMA",
+        "KOLAR",
+        "TIRTOL"
+      ]
+    }
+  }
+}

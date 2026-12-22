@@ -131,6 +131,24 @@ def main():
     subtype_confidence = np.max(subtype_proba, axis=1)
 
     office_proba = model_office.predict_proba(X_base)
+    office_classes = list(le_office.classes_)
+
+    # Adjust office probabilities based on complaint type to prevent false Billing Group routing
+    for i, t in enumerate(type_pred_labels):
+        if "No Power Supply" in t or "Emergency" in t or "Supply Issues" in t:
+            # Boost Section Office
+            if "Section Office" in office_classes:
+                sec_idx = office_classes.index("Section Office")
+                office_proba[i, sec_idx] = max(office_proba[i, sec_idx], 0.92)
+        elif "Meter" in t:
+            if "Meter Management Group" in office_classes:
+                met_idx = office_classes.index("Meter Management Group")
+                office_proba[i, met_idx] = max(office_proba[i, met_idx], 0.90)
+        elif "Billing" in t:
+            if "Billing Group" in office_classes:
+                bill_idx = office_classes.index("Billing Group")
+                office_proba[i, bill_idx] = max(office_proba[i, bill_idx], 0.90)
+
     office_pred_idx = np.argmax(office_proba, axis=1)
     office_pred_labels = le_office.inverse_transform(office_pred_idx)
     office_confidence = np.max(office_proba, axis=1)
@@ -138,8 +156,14 @@ def main():
     pred_hours = model_time.predict(X_time)
     pred_hours = np.maximum(pred_hours, 0.0)
 
-    # --- Compute breach ---
-    sla_arr = np.array([SLA_HOURS.get(t, DEFAULT_SLA_HOURS) for t in type_pred_labels])
+    # --- Compute breach with segment-aware SLA ---
+    def get_sla(t, seg):
+        if t in ["No Power Supply-Individual", "Supply Issues"] and seg == "RURAL":
+            return 24
+        return SLA_HOURS.get(t, DEFAULT_SLA_HOURS)
+
+    segments = test_eng["segment_rural_urban"].values
+    sla_arr = np.array([get_sla(type_pred_labels[i], segments[i]) for i in range(len(type_pred_labels))])
     risk_ratio = pred_hours / sla_arr
     breach_flag = (risk_ratio > 1.0).astype(int)
     breach_risk = np.minimum(risk_ratio / 2.0, 1.0)
