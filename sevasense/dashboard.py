@@ -1,5 +1,5 @@
 """
-SevaSense — Streamlit Dashboard
+SevaSense — Streamlit Dashboard (Full Webpage Intake & Prediction Flow)
 Run with:  streamlit run dashboard.py
 """
 
@@ -19,85 +19,104 @@ from predict import predict
 # Page config
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="SevaSense",
+    page_title="SevaSense · Consumer Grievance Intelligence",
     page_icon="⚡",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 # ---------------------------------------------------------------------------
-# Custom CSS
+# Custom CSS — Clean Minimalist Theme
 # ---------------------------------------------------------------------------
 st.markdown("""
 <style>
-    /* Base */
-    [data-testid="stAppViewContainer"] { background: #0d0f14; }
-    [data-testid="stSidebar"] { background: #12151c; border-right: 1px solid #1e2330; }
-    .main .block-container { padding: 1.5rem 2rem; max-width: 1400px; }
+    /* Base Theme */
+    [data-testid="stAppViewContainer"] { background: #f8fafc; }
+    .main .block-container { padding: 2.5rem 3rem; max-width: 1200px; }
 
     /* Typography */
-    h1, h2, h3, h4 { color: #f0f4ff !important; letter-spacing: -0.02em; }
-    p, label, div { color: #a8b2cc; }
+    h1, h2, h3, h4 { color: #0f172a !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.03em; }
+    p, label, div { color: #475569; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
-    /* Accent: electric amber */
-    .accent { color: #f5a623; }
-    .accent-bg { background: #f5a623; }
+    /* Cards */
+    .intake-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 2rem 2.2rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+        margin-bottom: 1.5rem;
+    }
 
-    /* Metric cards */
     .metric-card {
-        background: #161b27;
-        border: 1px solid #1e2a3a;
-        border-radius: 10px;
-        padding: 1.1rem 1.4rem;
-        margin-bottom: 0.6rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
     }
     .metric-card .label {
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: #5a6480;
-        margin-bottom: 0.3rem;
+        letter-spacing: 0.1em;
+        color: #64748b;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
     }
     .metric-card .value {
         font-size: 1.5rem;
         font-weight: 700;
-        color: #f0f4ff;
-        line-height: 1;
+        color: #0f172a;
+        line-height: 1.2;
     }
     .metric-card .sub {
         font-size: 0.8rem;
-        color: #5a6480;
-        margin-top: 0.25rem;
+        color: #64748b;
+        margin-top: 0.3rem;
+    }
+
+    /* Section Subheadings */
+    .form-section-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #2563eb;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
     }
 
     /* Confidence bars */
     .conf-row {
         display: flex;
         align-items: center;
-        margin-bottom: 0.45rem;
-        gap: 0.75rem;
+        margin-bottom: 0.6rem;
+        gap: 1rem;
     }
-    .conf-label { flex: 0 0 220px; font-size: 0.82rem; color: #c0c8df; }
+    .conf-label { flex: 0 0 210px; font-size: 0.85rem; color: #334155; font-weight: 500; }
     .conf-bar-bg {
         flex: 1;
-        background: #1e2535;
-        border-radius: 4px;
+        background: #f1f5f9;
+        border-radius: 6px;
         height: 8px;
         overflow: hidden;
     }
     .conf-bar-fill {
         height: 100%;
-        border-radius: 4px;
-        background: linear-gradient(90deg, #f5a623, #f7c060);
+        border-radius: 6px;
+        background: linear-gradient(90deg, #2563eb, #3b82f6);
     }
-    .conf-pct { flex: 0 0 44px; font-size: 0.78rem; color: #5a6480; text-align: right; }
+    .conf-pct { flex: 0 0 48px; font-size: 0.8rem; color: #64748b; text-align: right; font-weight: 600; }
 
-    /* Breach badge */
+    /* Breach badges */
     .badge-breach {
         display: inline-block;
-        background: #3d1a1a;
-        color: #ff6b6b;
-        border: 1px solid #7a2020;
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
         border-radius: 6px;
         padding: 0.25rem 0.75rem;
         font-size: 0.8rem;
@@ -105,67 +124,50 @@ st.markdown("""
     }
     .badge-safe {
         display: inline-block;
-        background: #0d2e1f;
-        color: #3ddc84;
-        border: 1px solid #1a5c38;
+        background: #f0fdf4;
+        color: #059669;
+        border: 1px solid #bbf7d0;
         border-radius: 6px;
         padding: 0.25rem 0.75rem;
         font-size: 0.8rem;
         font-weight: 600;
     }
 
-    /* Risk gauge track */
+    /* Risk gauge */
     .risk-track {
-        background: linear-gradient(90deg, #1a4a2e 0%, #4a3a10 50%, #4a1a1a 100%);
+        background: linear-gradient(90deg, #d1fae5 0%, #fef3c7 50%, #fee2e2 100%);
         border-radius: 6px;
         height: 10px;
         position: relative;
-        margin: 0.4rem 0;
+        margin: 0.6rem 0;
     }
     .risk-needle {
         position: absolute;
         top: -4px;
         width: 4px;
         height: 18px;
-        background: #f5a623;
+        background: #0f172a;
         border-radius: 2px;
         transform: translateX(-50%);
     }
 
-    /* Section headers */
+    /* Dividers */
     .section-header {
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #3a4460;
-        border-bottom: 1px solid #1e2535;
-        padding-bottom: 0.4rem;
-        margin-bottom: 0.9rem;
-        margin-top: 1.4rem;
+        letter-spacing: 0.12em;
+        color: #64748b;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        margin-top: 1.5rem;
+        font-weight: 600;
     }
-
-    /* Input overrides */
-    [data-testid="stSelectbox"] label,
-    [data-testid="stDateInput"] label,
-    [data-testid="stTimeInput"] label { color: #6a7490 !important; font-size: 0.8rem !important; }
-
-    /* Streamlit metric override */
-    [data-testid="metric-container"] {
-        background: #161b27;
-        border: 1px solid #1e2a3a;
-        border-radius: 10px;
-        padding: 0.9rem 1.2rem;
-    }
-    [data-testid="metric-container"] [data-testid="stMetricValue"] { color: #f0f4ff; }
-    [data-testid="metric-container"] [data-testid="stMetricLabel"] { color: #5a6480; }
-
-    /* Divider */
-    hr { border-color: #1e2535; }
 </style>
 """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------
-# Known options (mirrors api/main.py)
+# Data / Options
 # ---------------------------------------------------------------------------
 SOURCES = [
     "Call Centre", "IVRS", "Mobile Application", "Fuse Call Centre",
@@ -181,7 +183,6 @@ CIRCLES = [
     "Electrical Circle,Dhenkanal",
 ]
 
-# Division / sub-division / section combos sampled from training data
 LOCATION_TREE = {
     "Electrical Circle - I ,Bhubaneswar": {
         "BCDD-2 ,BHUBANESWAR": {
@@ -262,7 +263,7 @@ CATEGORY_LABELS = {
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _conf_bars(preds: list, color: str = "#f5a623") -> str:
+def _conf_bars(preds: list, color: str = "#2563eb") -> str:
     rows = []
     for p in preds:
         pct = int(p["confidence"] * 100)
@@ -270,7 +271,7 @@ def _conf_bars(preds: list, color: str = "#f5a623") -> str:
         <div class="conf-row">
           <span class="conf-label">{p['label']}</span>
           <div class="conf-bar-bg">
-            <div class="conf-bar-fill" style="width:{pct}%; background: linear-gradient(90deg,{color},{color}cc);"></div>
+            <div class="conf-bar-fill" style="width:{pct}%; background: linear-gradient(90deg,{color},{color}bb);"></div>
           </div>
           <span class="conf-pct">{pct}%</span>
         </div>""")
@@ -279,95 +280,134 @@ def _conf_bars(preds: list, color: str = "#f5a623") -> str:
 
 def _risk_gauge(risk: float) -> str:
     pct = int(risk * 100)
-    color = "#3ddc84" if risk < 0.4 else "#f5a623" if risk < 0.75 else "#ff6b6b"
+    color = "#059669" if risk < 0.4 else "#d97706" if risk < 0.75 else "#dc2626"
     return f"""
     <div class="risk-track">
       <div class="risk-needle" style="left:{pct}%; background:{color};"></div>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:#3a4460;margin-top:0.15rem;">
-      <span>Low</span><span>Medium</span><span>High</span>
+    <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#64748b;margin-top:0.2rem;font-weight:500;">
+      <span>Low Risk</span><span>Moderate</span><span>High Breach Risk</span>
     </div>"""
 
-
-def _models_loaded() -> bool:
-    model_dir = Path(__file__).parent / "models"
-    return (model_dir / "meta.json").exists()
-
-
 # ---------------------------------------------------------------------------
-# Sidebar — complaint intake form
+# PAGE 1: Webpage Complaint Intake Form
 # ---------------------------------------------------------------------------
 
-def render_sidebar():
-    st.sidebar.markdown("""
-    <div style="margin-bottom:1.4rem;">
-      <div style="font-size:1.3rem;font-weight:700;color:#f0f4ff;letter-spacing:-0.02em;">
-        ⚡ SevaSense
+def render_intake_page():
+    st.markdown("""
+    <div style="margin-bottom:2rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.4rem;">
+        <span style="font-size:2.2rem; line-height:1;">⚡</span>
+        <h1 style="margin:0; font-size:2.2rem; color:#0f172a; letter-spacing:-0.03em;">SevaSense</h1>
       </div>
-      <div style="font-size:0.75rem;color:#3a4460;margin-top:0.2rem;">
-        Consumer Grievance Intelligence
-      </div>
+      <p style="color:#64748b; font-size:1.05rem; margin:0;">
+        Consumer Grievance Intake & Intelligence Portal · Odisha Energy Innovation Hackathon 2027
+      </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.sidebar.markdown('<div class="section-header">Complaint Intake</div>', unsafe_allow_html=True)
+    # Form card container
+    with st.container():
+        st.markdown('<div class="intake-card">', unsafe_allow_html=True)
 
-    source = st.sidebar.selectbox("Channel", SOURCES, index=0)
+        col1, col2 = st.columns(2, gap="large")
 
-    circle = st.sidebar.selectbox("Circle", list(LOCATION_TREE.keys()), index=0)
+        with col1:
+            st.markdown('<div class="form-section-title">📍 Location & Network Hierarchy</div>', unsafe_allow_html=True)
+            circle = st.selectbox("Circle", list(LOCATION_TREE.keys()), index=0)
 
-    divisions = list(LOCATION_TREE[circle].keys())
-    division  = st.sidebar.selectbox("Division", divisions, index=0)
+            divisions = list(LOCATION_TREE[circle].keys())
+            division  = st.selectbox("Division", divisions, index=0)
 
-    sub_divs    = list(LOCATION_TREE[circle][division].keys())
-    sub_div     = st.sidebar.selectbox("Sub-Division", sub_divs, index=0)
+            sub_divs    = list(LOCATION_TREE[circle][division].keys())
+            sub_div     = st.selectbox("Sub-Division", sub_divs, index=0)
 
-    sections    = LOCATION_TREE[circle][division][sub_div]
-    section     = st.sidebar.selectbox("Section", sections, index=0)
+            sections    = LOCATION_TREE[circle][division][sub_div]
+            section     = st.selectbox("Section", sections, index=0)
 
-    segment     = st.sidebar.selectbox("Segment", SEGMENTS, index=0)
-    category    = st.sidebar.selectbox(
-        "Consumer Category",
-        CATEGORIES,
-        format_func=lambda x: CATEGORY_LABELS.get(x, x),
-        index=0,
-    )
+        with col2:
+            st.markdown('<div class="form-section-title">👤 Consumer & Channel Details</div>', unsafe_allow_html=True)
+            source = st.selectbox("Intake Channel", SOURCES, index=0)
+            segment = st.selectbox("Segment", SEGMENTS, index=0)
+            category = st.selectbox(
+                "Consumer Category",
+                CATEGORIES,
+                format_func=lambda x: CATEGORY_LABELS.get(x, x),
+                index=0,
+            )
 
-    st.sidebar.markdown('<div class="section-header">Date & Time</div>', unsafe_allow_html=True)
+            st.markdown('<div class="form-section-title" style="margin-top:1.25rem;">🕒 Registration Timestamp</div>', unsafe_allow_html=True)
+            time_col1, time_col2 = st.columns(2)
+            with time_col1:
+                complaint_date = st.date_input(
+                    "Complaint Date",
+                    value=date(2026, 2, 15),
+                    min_value=date(2025, 1, 1),
+                    max_value=date(2030, 12, 31),
+                )
+            with time_col2:
+                complaint_time = st.time_input(
+                    "Complaint Time",
+                    value=datetime.strptime("09:30:00", "%H:%M:%S").time(),
+                    step=300,
+                )
 
-    complaint_date = st.sidebar.date_input(
-        "Complaint Date",
-        value=date(2026, 2, 15),
-        min_value=date(2026, 2, 1),
-        max_value=date(2026, 3, 31),
-    )
-    complaint_time = st.sidebar.time_input(
-        "Complaint Time",
-        value=datetime.strptime("09:30:00", "%H:%M:%S").time(),
-        step=300,
-    )
+        st.markdown('</div>', unsafe_allow_html=True)
 
-    run = st.sidebar.button("⚡ Analyse Complaint", use_container_width=True, type="primary")
-
-    return {
-        "source":              source,
-        "circle_name":         circle,
-        "division_name":       division,
-        "sub_division_name":   sub_div,
-        "section_name":        section,
-        "segment_rural_urban": segment,
-        "category":            category,
-        "complaint_date":      complaint_date.strftime("%Y-%m-%d"),
-        "complaint_time":      complaint_time.strftime("%H:%M:%S"),
-        "run":                 run,
-    }
-
+        btn_col1, btn_col2, btn_col3 = st.columns([1, 2, 1])
+        with btn_col2:
+            if st.button("⚡ Analyse Complaint & Predict", use_container_width=True, type="primary"):
+                with st.spinner("Processing intelligence pipeline…"):
+                    try:
+                        res = predict(
+                            source=source,
+                            circle_name=circle,
+                            division_name=division,
+                            sub_division_name=sub_div,
+                            section_name=section,
+                            segment_rural_urban=segment,
+                            category=category,
+                            complaint_date=complaint_date.strftime("%Y-%m-%d"),
+                            complaint_time=complaint_time.strftime("%H:%M:%S"),
+                        )
+                        st.session_state["result"] = res
+                        st.session_state["inputs"] = {
+                            "source": source, "circle_name": circle, "division_name": division,
+                            "sub_division_name": sub_div, "section_name": section,
+                            "segment_rural_urban": segment, "category": category,
+                            "complaint_date": complaint_date.strftime("%Y-%m-%d"),
+                            "complaint_time": complaint_time.strftime("%H:%M:%S"),
+                        }
+                        st.session_state["page"] = "results"
+                        st.rerun()
+                    except Exception as e:
+                        st.error(f"Prediction failed: {e}")
 
 # ---------------------------------------------------------------------------
-# Main panel — results
+# PAGE 2: Prediction Summary & Intelligence View
 # ---------------------------------------------------------------------------
 
-def render_results(result: dict, inputs: dict):
+def render_results_page():
+    result = st.session_state["result"]
+    inputs = st.session_state["inputs"]
+
+    # Top Navigation Row
+    top_col1, top_col2 = st.columns([3, 1])
+    with top_col1:
+        st.markdown("""
+        <div style="margin-bottom:1.5rem;">
+          <h1 style="margin:0; font-size:2rem; color:#0f172a; letter-spacing:-0.03em;">⚡ Prediction Summary</h1>
+          <p style="color:#64748b; font-size:0.95rem; margin-top:0.25rem;">
+            Automated Triage, Office Routing, and SLA Breach Risk Assessment
+          </p>
+        </div>
+        """, unsafe_allow_html=True)
+    with top_col2:
+        st.markdown("<div style='margin-top:0.4rem;'></div>", unsafe_allow_html=True)
+        if st.button("← Back to Intake Form", use_container_width=True):
+            st.session_state["page"] = "intake"
+            st.rerun()
+
     top_type    = result["complaint_type"][0]["label"]
     top_office  = result["office_routing"][0]["label"]
     top_conf    = result["complaint_type"][0]["confidence"]
@@ -377,24 +417,22 @@ def render_results(result: dict, inputs: dict):
     sla_hours   = result["sla_hours"]
 
     # --- Top KPIs ---
-    st.markdown('<div class="section-header">Prediction Summary</div>', unsafe_allow_html=True)
-
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
         st.markdown(f"""
         <div class="metric-card">
           <div class="label">Complaint Type</div>
-          <div class="value" style="font-size:1.1rem;">{top_type}</div>
-          <div class="sub">{int(top_conf*100)}% confidence</div>
+          <div class="value" style="font-size:1.15rem; margin-top:0.2rem;">{top_type}</div>
+          <div class="sub">{int(top_conf*100)}% model confidence</div>
         </div>""", unsafe_allow_html=True)
 
     with c2:
         st.markdown(f"""
         <div class="metric-card">
-          <div class="label">Route To</div>
-          <div class="value" style="font-size:1.1rem;">{top_office}</div>
-          <div class="sub">{int(result['office_routing'][0]['confidence']*100)}% confidence</div>
+          <div class="label">Assigned Route</div>
+          <div class="value" style="font-size:1.15rem; margin-top:0.2rem;">{top_office}</div>
+          <div class="sub">{int(result['office_routing'][0]['confidence']*100)}% routing confidence</div>
         </div>""", unsafe_allow_html=True)
 
     with c3:
@@ -402,7 +440,7 @@ def render_results(result: dict, inputs: dict):
         <div class="metric-card">
           <div class="label">Expected Resolution</div>
           <div class="value">{res_label}</div>
-          <div class="sub">SLA: {int(sla_hours)}h</div>
+          <div class="sub">Statutory SLA: {int(sla_hours)}h</div>
         </div>""", unsafe_allow_html=True)
 
     with c4:
@@ -411,160 +449,71 @@ def render_results(result: dict, inputs: dict):
         st.markdown(f"""
         <div class="metric-card">
           <div class="label">Deadline Status</div>
-          <div class="value" style="font-size:1.1rem;margin-bottom:0.4rem;">{badge}</div>
+          <div class="value" style="font-size:1.1rem; margin-bottom:0.35rem;">{badge}</div>
           <div class="sub">Risk score: {int(breach_risk*100)}%</div>
         </div>""", unsafe_allow_html=True)
 
-    # --- Risk gauge + detail columns ---
-    st.markdown('<div class="section-header">Detail</div>', unsafe_allow_html=True)
-    left, right = st.columns([1, 1])
+    # --- Classification & Risk Breakdown ---
+    st.markdown('<div class="section-header">Classification Breakdown & Deadline Risk</div>', unsafe_allow_html=True)
+    left, right = st.columns([1, 1], gap="large")
 
     with left:
-        st.markdown("**Complaint Classification**")
-        st.markdown(_conf_bars(result["complaint_type"], "#f5a623"), unsafe_allow_html=True)
-        st.markdown("**Sub-Type**")
-        st.markdown(_conf_bars(result["complaint_sub_type"], "#7c8fff"), unsafe_allow_html=True)
+        st.markdown("<div style='font-weight:600; color:#0f172a; margin-bottom:0.75rem; font-size:0.9rem;'>Complaint Classification (Top-3 Candidates)</div>", unsafe_allow_html=True)
+        st.markdown(_conf_bars(result["complaint_type"], "#2563eb"), unsafe_allow_html=True)
+
+        st.markdown("<div style='font-weight:600; color:#0f172a; margin:1.25rem 0 0.75rem 0; font-size:0.9rem;'>Sub-Type Classification</div>", unsafe_allow_html=True)
+        st.markdown(_conf_bars(result["complaint_sub_type"], "#4f46e5"), unsafe_allow_html=True)
 
     with right:
-        st.markdown("**Office Routing**")
-        st.markdown(_conf_bars(result["office_routing"], "#3ddc84"), unsafe_allow_html=True)
+        st.markdown("<div style='font-weight:600; color:#0f172a; margin-bottom:0.75rem; font-size:0.9rem;'>Office Routing Candidates</div>", unsafe_allow_html=True)
+        st.markdown(_conf_bars(result["office_routing"], "#059669"), unsafe_allow_html=True)
 
-        st.markdown("**Deadline Risk**")
+        st.markdown("<div style='font-weight:600; color:#0f172a; margin:1.25rem 0 0.5rem 0; font-size:0.9rem;'>SLA Deadline Risk Index</div>", unsafe_allow_html=True)
         st.markdown(_risk_gauge(breach_risk), unsafe_allow_html=True)
         st.markdown(f"""
-        <div style="margin-top:0.75rem;padding:0.75rem 1rem;background:#161b27;
-             border-radius:8px;border:1px solid #1e2535;font-size:0.82rem;">
-          <span style="color:#5a6480;">Predicted:</span>
-          <span style="color:#f0f4ff;font-weight:600;"> {result['resolution_hours']:.1f} hrs</span>
-          &nbsp;&nbsp;
-          <span style="color:#5a6480;">SLA:</span>
-          <span style="color:#f0f4ff;font-weight:600;"> {int(sla_hours)} hrs</span>
-          &nbsp;&nbsp;
-          <span style="color:#5a6480;">Ratio:</span>
-          <span style="color:{'#ff6b6b' if breach_flag else '#3ddc84'};font-weight:600;">
-            {result['resolution_hours']/sla_hours:.2f}×
-          </span>
+        <div style="margin-top:1rem; padding:0.85rem 1.1rem; background:#ffffff;
+             border-radius:10px; border:1px solid #e2e8f0; font-size:0.85rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="color:#64748b;">Predicted:</span>
+            <span style="color:#0f172a; font-weight:600;"> {result['resolution_hours']:.1f} hrs</span>
+          </div>
+          <div>
+            <span style="color:#64748b;">SLA Limit:</span>
+            <span style="color:#0f172a; font-weight:600;"> {int(sla_hours)} hrs</span>
+          </div>
+          <div>
+            <span style="color:#64748b;">Ratio:</span>
+            <span style="color:{'#dc2626' if breach_flag else '#059669'}; font-weight:600;">
+              {result['resolution_hours']/sla_hours:.2f}×
+            </span>
+          </div>
         </div>""", unsafe_allow_html=True)
 
-    # --- Model metrics footer ---
-    st.markdown('<div class="section-header" style="margin-top:2rem;">Model Performance (Val Set)</div>',
-                unsafe_allow_html=True)
-    m = result["model_metrics"]
-    mc1, mc2, mc3, mc4 = st.columns(4)
-    mc1.metric("Type Accuracy",    f"{m.get('complaint_type_accuracy', 0):.1%}")
-    mc2.metric("Sub-Type Accuracy",f"{m.get('complaint_subtype_accuracy', 0):.1%}")
-    mc3.metric("Routing Accuracy", f"{m.get('office_accuracy', 0):.1%}")
-    mc4.metric("Resolution MAE",   f"{m.get('resolution_time_mae_hours', 0):.1f} hrs")
-
-
-# ---------------------------------------------------------------------------
-# Not-trained state
-# ---------------------------------------------------------------------------
-
-def render_untrained():
-    st.markdown("""
-    <div style="text-align:center;padding:4rem 2rem;">
-      <div style="font-size:3rem;margin-bottom:1rem;">⚡</div>
-      <h2 style="color:#f0f4ff;">Models not trained yet</h2>
-      <p style="color:#5a6480;max-width:420px;margin:0 auto 1.5rem;">
-        Run the training pipeline first, then reload this dashboard.
-      </p>
-      <div style="background:#161b27;border:1px solid #1e2535;border-radius:10px;
-           padding:1rem 1.5rem;display:inline-block;text-align:left;font-family:monospace;
-           font-size:0.85rem;color:#f5a623;">
-        cd sevasense<br>python train.py
-      </div>
+    # --- Origin Intake Summary ---
+    st.markdown('<div class="section-header" style="margin-top:2rem;">Grievance Origin Metadata</div>', unsafe_allow_html=True)
+    st.markdown(f"""
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.4rem; font-size:0.85rem; color:#475569; display:flex; flex-wrap:wrap; gap:1.5rem;">
+      <div><span style="color:#64748b;">Section:</span> <strong>{inputs['section_name']}</strong></div>
+      <div><span style="color:#64748b;">Division:</span> <strong>{inputs['division_name']}</strong></div>
+      <div><span style="color:#64748b;">Circle:</span> <strong>{inputs['circle_name']}</strong></div>
+      <div><span style="color:#64748b;">Channel:</span> <strong>{inputs['source']}</strong></div>
+      <div><span style="color:#64748b;">Category:</span> <strong>{inputs['category']}</strong></div>
+      <div><span style="color:#64748b;">Registered:</span> <strong>{inputs['complaint_date']} {inputs['complaint_time']}</strong></div>
     </div>
     """, unsafe_allow_html=True)
 
-
 # ---------------------------------------------------------------------------
-# Idle / welcome state
-# ---------------------------------------------------------------------------
-
-def render_welcome():
-    st.markdown("""
-    <div style="padding:3rem 2rem 1rem;">
-      <div style="display:flex;align-items:flex-end;gap:0.75rem;margin-bottom:0.5rem;">
-        <span style="font-size:2.2rem;line-height:1;">⚡</span>
-        <h1 style="margin:0;font-size:2rem;color:#f0f4ff;letter-spacing:-0.03em;">SevaSense</h1>
-      </div>
-      <p style="color:#5a6480;font-size:1rem;max-width:560px;">
-        Consumer Grievance Intelligence System &mdash; Odisha Energy Innovation Hackathon 2027
-      </p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown('<div class="section-header">What this system predicts</div>', unsafe_allow_html=True)
-
-    r1c1, r1c2 = st.columns(2)
-    r2c1, r2c2 = st.columns(2)
-
-    for col, icon, title, body in [
-        (r1c1, "🗂", "Complaint Classification",
-         "Identifies the type and sub-type of complaint from channel, location, category and time features."),
-        (r1c2, "🏢", "Office Routing",
-         "Predicts which office should handle the complaint — Section Office, Meter Management, or Billing."),
-        (r2c1, "⏱", "Resolution Time",
-         "Estimates how long resolution will take, in hours or days, based on historical patterns."),
-        (r2c2, "🚨", "Deadline Risk",
-         "Flags complaints likely to miss their SLA deadline so officers can prioritise before breach occurs."),
-    ]:
-        with col:
-            st.markdown(f"""
-            <div class="metric-card" style="min-height:110px;">
-              <div style="font-size:1.5rem;margin-bottom:0.5rem;">{icon}</div>
-              <div style="font-size:0.9rem;font-weight:600;color:#f0f4ff;margin-bottom:0.3rem;">{title}</div>
-              <div style="font-size:0.8rem;color:#5a6480;line-height:1.5;">{body}</div>
-            </div>""", unsafe_allow_html=True)
-
-    st.markdown("""
-    <div style="margin-top:1.5rem;padding:0.9rem 1.2rem;background:#161b27;
-         border:1px solid #1e2535;border-radius:10px;font-size:0.82rem;color:#5a6480;">
-      ← Fill in the complaint details in the sidebar and click <strong style="color:#f5a623;">Analyse Complaint</strong>
-    </div>
-    """, unsafe_allow_html=True)
-
-
-# ---------------------------------------------------------------------------
-# Entry point
+# Main Routing
 # ---------------------------------------------------------------------------
 
 def main():
-    inputs = render_sidebar()
+    if "page" not in st.session_state:
+        st.session_state["page"] = "intake"
 
-    if not _models_loaded():
-        render_untrained()
-        return
-
-    if not inputs["run"]:
-        if "last_result" not in st.session_state:
-            render_welcome()
-            return
-        # Re-render last result without re-running prediction
-        render_results(st.session_state["last_result"], st.session_state["last_inputs"])
-        return
-
-    with st.spinner("Running inference…"):
-        try:
-            result = predict(
-                source=inputs["source"],
-                circle_name=inputs["circle_name"],
-                division_name=inputs["division_name"],
-                sub_division_name=inputs["sub_division_name"],
-                section_name=inputs["section_name"],
-                segment_rural_urban=inputs["segment_rural_urban"],
-                category=inputs["category"],
-                complaint_date=inputs["complaint_date"],
-                complaint_time=inputs["complaint_time"],
-            )
-            st.session_state["last_result"] = result
-            st.session_state["last_inputs"] = inputs
-        except Exception as e:
-            st.error(f"Prediction failed: {e}")
-            return
-
-    render_results(result, inputs)
+    if st.session_state["page"] == "intake":
+        render_intake_page()
+    else:
+        render_results_page()
 
 
 if __name__ == "__main__":
