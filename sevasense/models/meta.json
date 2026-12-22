@@ -1,0 +1,98 @@
+{
+  "features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "is_weekend",
+    "is_night",
+    "is_monsoon",
+    "source",
+    "circle_name",
+    "division_name",
+    "sub_division_name",
+    "section_name",
+    "segment_rural_urban",
+    "category"
+  ],
+  "time_features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "is_weekend",
+    "is_night",
+    "is_monsoon",
+    "median_res_hours_section_type",
+    "median_res_hours_section",
+    "median_res_hours_type",
+    "source",
+    "circle_name",
+    "division_name",
+    "sub_division_name",
+    "section_name",
+    "segment_rural_urban",
+    "category"
+  ],
+  "cat_features": [
+    "source",
+    "circle_name",
+    "division_name",
+    "sub_division_name",
+    "section_name",
+    "segment_rural_urban",
+    "category"
+  ],
+  "numeric_features": [
+    "hour",
+    "minute",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "is_weekend",
+    "is_night",
+    "is_monsoon",
+    "median_res_hours_section_type",
+    "median_res_hours_section",
+    "median_res_hours_type"
+  ],
+  "base_cat_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "time_cat_indices": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "sla_hours": {
+    "No Power Supply-Area": 6,
+    "No Power Supply-Individual": 6,
+    "Supply Issues": 12,
+    "Emergency": 6,
+    "Meter Management": 720,
+    "Billing Matters": 720,
+    "Meter Reading": 720
+  },
+  "default_sla_hours": 24,
+  "res_time_p99": 2456.6014444444536,
+  "global_median": 24.951944444444443,
+  "metrics": {
+    "complaint_type_accuracy": 0.6752,
+    "complaint_subtype_accuracy": 0.667,
+    "office_accuracy": 0.958,
+    "resolution_time_mae_hours": 169.4833
+  },
+  "trained_at": "2026-12-21T23:03:04.813479"
+}

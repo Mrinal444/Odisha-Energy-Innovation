@@ -1,0 +1,7 @@
+sevasense-data/
+__pycache__/
+*.pyc
+.idea/
+catboost_info/
+.DS_Store
+*.tmp
