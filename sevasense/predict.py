@@ -89,7 +89,9 @@ def _build_rows(
 ):
     a  = _load_artifacts()
     dt = pd.to_datetime(complaint_date)
-    h, m = int(complaint_time[:2]), int(complaint_time[3:5])
+    time_parts = str(complaint_time).split(":")
+    h = int(time_parts[0]) if len(time_parts) > 0 else 0
+    m = int(time_parts[1]) if len(time_parts) > 1 else 0
 
     # Base row (used for type/subtype/office models)
     base_row = {

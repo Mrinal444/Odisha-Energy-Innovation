@@ -1,4 +1,3 @@
-sevasense-data/
 __pycache__/
 *.pyc
 .idea/
@@ -7,3 +6,7 @@ catboost_info/
 *.tmp
 PROGRESS.md
 sevasense/PROGRESS.md
+PRESENTATION_EXPLANATION.md
+sevasense/PRESENTATION_EXPLANATION.md
+PRESENTATION_GUIDE.md
+sevasense/PRESENTATION_GUIDE.md
