@@ -43,7 +43,7 @@ TIME_FEATURES = TIME_NUMERIC + CATEGORICAL_FEATURES
 
 SLA_HOURS = {
     "No Power Supply-Area":       6,
-    "No Power Supply-Individual": 6,
+    "No Power Supply-Individual": 24,
     "Supply Issues":              12,
     "Emergency":                  6,
     "Meter Management":           720,
@@ -51,6 +51,16 @@ SLA_HOURS = {
     "Meter Reading":              720,
 }
 DEFAULT_SLA_HOURS = 24
+
+OFFICE_MAPPING = {
+    "No Power Supply-Area":       "Section Office",
+    "No Power Supply-Individual": "Section Office",
+    "Supply Issues":              "Section Office",
+    "Emergency":                  "Section Office",
+    "Meter Management":           "Meter Management Group",
+    "Billing Matters":            "Billing Group",
+    "Meter Reading":              "Billing Group",
+}
 
 
 # ---------------------------------------------------------------------------
