@@ -65,6 +65,19 @@ st.markdown("""
         box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3) !important;
     }
 
+    /* Bento Equal Height Cards */
+    .bento-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 1.4rem 1.5rem;
+        min-height: 390px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+
     .metric-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
@@ -244,30 +257,29 @@ def _conf_bars_html(preds: list, color: str = "#2563eb") -> str:
     rows = []
     for p in preds:
         pct = int(p["confidence"] * 100)
-        rows.append(f"""
-        <div style="margin-bottom:0.75rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.25rem;">
-            <span style="color:#334155; font-weight:500;">{p['label']}</span>
-            <span style="color:#64748b; font-weight:600;">{pct}%</span>
-          </div>
-          <div style="background:#f1f5f9; border-radius:4px; height:7px; overflow:hidden;">
-            <div style="height:100%; border-radius:4px; width:{pct}%; background:linear-gradient(90deg,{color},{color}bb);"></div>
-          </div>
-        </div>""")
+        rows.append(
+            f'<div style="margin-bottom:0.75rem;">'
+            f'<div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.25rem;">'
+            f'<span style="color:#334155; font-weight:500;">{p["label"]}</span>'
+            f'<span style="color:#64748b; font-weight:600;">{pct}%</span>'
+            f'</div>'
+            f'<div style="background:#f1f5f9; border-radius:4px; height:7px; overflow:hidden;">'
+            f'<div style="height:100%; border-radius:4px; width:{pct}%; background:linear-gradient(90deg,{color},{color}bb);"></div>'
+            f'</div>'
+            f'</div>'
+        )
     return "".join(rows)
 
 
 def _risk_gauge_html(risk: float) -> str:
     pct = int(risk * 100)
-    color = "#059669" if risk < 0.4 else "#d97706" if risk < 0.75 else "#dc2626"
-    return f"""
-    <div style="background:linear-gradient(90deg, #d1fae5 0%, #fef3c7 50%, #fee2e2 100%); border-radius:4px; height:8px; position:relative; margin:1rem 0 0.4rem 0;">
-      <div style="position:absolute; top:-4px; width:3px; height:16px; background:#0f172a; border-radius:2px; left:{pct}%; transform:translateX(-50%);"></div>
-    </div>
-    <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; margin-bottom:1rem; font-weight:500;">
-      <span>Low Risk</span><span>Moderate</span><span>High Breach Risk</span>
-    </div>
-    """
+    return (
+        f'<div style="background:linear-gradient(90deg, #d1fae5 0%, #fef3c7 50%, #fee2e2 100%); border-radius:4px; height:8px; position:relative; margin:1rem 0 0.4rem 0;">'
+        f'<div style="position:absolute; top:-4px; width:3px; height:16px; background:#0f172a; border-radius:2px; left:{pct}%; transform:translateX(-50%);"></div>'
+        f'</div>'
+        f'<div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; margin-bottom:1rem; font-weight:500;">'
+        f'<span>Low Risk</span><span>Moderate</span><span>High Breach Risk</span></div>'
+    )
 
 # ---------------------------------------------------------------------------
 # PAGE 1: Webpage Complaint Intake Form

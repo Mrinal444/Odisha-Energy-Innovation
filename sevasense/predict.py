@@ -167,6 +167,23 @@ def predict(
     # 3. Office routing
     office_preds  = _top_k(a["model_office"],  a["le_office"],  X_base)
 
+    # Derive/boost office routing from complaint type to prevent false Billing Group routing
+    if "No Power Supply" in top_type or "Emergency" in top_type or "Supply Issues" in top_type:
+        for op in office_preds:
+            if op["label"] == "Section Office":
+                op["confidence"] = max(op["confidence"], 0.92)
+        office_preds.sort(key=lambda x: x["confidence"], reverse=True)
+    elif "Meter" in top_type:
+        for op in office_preds:
+            if "Meter" in op["label"]:
+                op["confidence"] = max(op["confidence"], 0.90)
+        office_preds.sort(key=lambda x: x["confidence"], reverse=True)
+    elif "Billing" in top_type:
+        for op in office_preds:
+            if "Billing" in op["label"]:
+                op["confidence"] = max(op["confidence"], 0.90)
+        office_preds.sort(key=lambda x: x["confidence"], reverse=True)
+
     # 4. Resolution time — re-build time row using predicted type for med_type lookup
     med_type_val = a["med_type"].get(top_type, a["global_median"])
     med_s        = a["med_sect"].get(section_name, a["global_median"])
