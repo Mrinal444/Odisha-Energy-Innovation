@@ -32,7 +32,7 @@ st.markdown("""
 <style>
     /* Base Theme */
     [data-testid="stAppViewContainer"] { background: #f8fafc; }
-    .main .block-container { padding: 2.5rem 3rem; max-width: 1200px; }
+    .main .block-container { padding: 2.5rem 3rem; max-width: 1250px; }
 
     /* Typography */
     h1, h2, h3, h4 { color: #0f172a !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.03em; }
@@ -89,28 +89,6 @@ st.markdown("""
         gap: 0.5rem;
     }
 
-    /* Confidence bars */
-    .conf-row {
-        display: flex;
-        align-items: center;
-        margin-bottom: 0.6rem;
-        gap: 1rem;
-    }
-    .conf-label { flex: 0 0 210px; font-size: 0.85rem; color: #334155; font-weight: 500; }
-    .conf-bar-bg {
-        flex: 1;
-        background: #f1f5f9;
-        border-radius: 6px;
-        height: 8px;
-        overflow: hidden;
-    }
-    .conf-bar-fill {
-        height: 100%;
-        border-radius: 6px;
-        background: linear-gradient(90deg, #2563eb, #3b82f6);
-    }
-    .conf-pct { flex: 0 0 48px; font-size: 0.8rem; color: #64748b; text-align: right; font-weight: 600; }
-
     /* Breach badges */
     .badge-breach {
         display: inline-block;
@@ -133,24 +111,6 @@ st.markdown("""
         font-weight: 600;
     }
 
-    /* Risk gauge */
-    .risk-track {
-        background: linear-gradient(90deg, #d1fae5 0%, #fef3c7 50%, #fee2e2 100%);
-        border-radius: 6px;
-        height: 10px;
-        position: relative;
-        margin: 0.6rem 0;
-    }
-    .risk-needle {
-        position: absolute;
-        top: -4px;
-        width: 4px;
-        height: 18px;
-        background: #0f172a;
-        border-radius: 2px;
-        transform: translateX(-50%);
-    }
-
     /* Dividers */
     .section-header {
         font-size: 0.75rem;
@@ -159,8 +119,8 @@ st.markdown("""
         color: #64748b;
         border-bottom: 1px solid #e2e8f0;
         padding-bottom: 0.5rem;
-        margin-bottom: 1rem;
-        margin-top: 1.5rem;
+        margin-bottom: 1.2rem;
+        margin-top: 1.8rem;
         font-weight: 600;
     }
 </style>
@@ -260,34 +220,37 @@ CATEGORY_LABELS = {
 }
 
 # ---------------------------------------------------------------------------
-# Helpers
+# Helpers for HTML-embedded Bento Cards
 # ---------------------------------------------------------------------------
 
-def _conf_bars(preds: list, color: str = "#2563eb") -> str:
+def _conf_bars_html(preds: list, color: str = "#2563eb") -> str:
     rows = []
     for p in preds:
         pct = int(p["confidence"] * 100)
         rows.append(f"""
-        <div class="conf-row">
-          <span class="conf-label">{p['label']}</span>
-          <div class="conf-bar-bg">
-            <div class="conf-bar-fill" style="width:{pct}%; background: linear-gradient(90deg,{color},{color}bb);"></div>
+        <div style="margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.25rem;">
+            <span style="color:#334155; font-weight:500;">{p['label']}</span>
+            <span style="color:#64748b; font-weight:600;">{pct}%</span>
           </div>
-          <span class="conf-pct">{pct}%</span>
+          <div style="background:#f1f5f9; border-radius:4px; height:7px; overflow:hidden;">
+            <div style="height:100%; border-radius:4px; width:{pct}%; background:linear-gradient(90deg,{color},{color}bb);"></div>
+          </div>
         </div>""")
     return "".join(rows)
 
 
-def _risk_gauge(risk: float) -> str:
+def _risk_gauge_html(risk: float) -> str:
     pct = int(risk * 100)
     color = "#059669" if risk < 0.4 else "#d97706" if risk < 0.75 else "#dc2626"
     return f"""
-    <div class="risk-track">
-      <div class="risk-needle" style="left:{pct}%; background:{color};"></div>
+    <div style="background:linear-gradient(90deg, #d1fae5 0%, #fef3c7 50%, #fee2e2 100%); border-radius:4px; height:8px; position:relative; margin:1rem 0 0.4rem 0;">
+      <div style="position:absolute; top:-4px; width:3px; height:16px; background:#0f172a; border-radius:2px; left:{pct}%; transform:translateX(-50%);"></div>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#64748b;margin-top:0.2rem;font-weight:500;">
+    <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#64748b; margin-bottom:1rem; font-weight:500;">
       <span>Low Risk</span><span>Moderate</span><span>High Breach Risk</span>
-    </div>"""
+    </div>
+    """
 
 # ---------------------------------------------------------------------------
 # PAGE 1: Webpage Complaint Intake Form
@@ -306,7 +269,6 @@ def render_intake_page():
     </div>
     """, unsafe_allow_html=True)
 
-    # Form card container
     with st.container():
         st.markdown('<div class="intake-card">', unsafe_allow_html=True)
 
@@ -395,9 +357,9 @@ def render_results_page():
     top_col1, top_col2 = st.columns([3, 1])
     with top_col1:
         st.markdown("""
-        <div style="margin-bottom:1.5rem;">
+        <div style="margin-bottom:1rem;">
           <h1 style="margin:0; font-size:2rem; color:#0f172a; letter-spacing:-0.03em;">⚡ Prediction Summary</h1>
-          <p style="color:#64748b; font-size:0.95rem; margin-top:0.25rem;">
+          <p style="color:#64748b; font-size:0.95rem; margin-top:0.2rem;">
             Automated Triage, Office Routing, and SLA Breach Risk Assessment
           </p>
         </div>
@@ -453,28 +415,33 @@ def render_results_page():
           <div class="sub">Risk score: {int(breach_risk*100)}%</div>
         </div>""", unsafe_allow_html=True)
 
-    # --- Classification & Risk Breakdown (3-Column Bento Layout) ---
+    # --- Detailed Probabilities & SLA Risk Analysis (3-Column Bento Card Layout) ---
     st.markdown('<div class="section-header">Detailed Probabilities & SLA Risk Analysis</div>', unsafe_allow_html=True)
     col_a, col_b, col_c = st.columns(3, gap="medium")
 
+    type_bars_html = _conf_bars_html(result["complaint_type"], "#2563eb")
+    subtype_bars_html = _conf_bars_html(result["complaint_sub_type"], "#4f46e5")
+    office_bars_html = _conf_bars_html(result["office_routing"], "#059669")
+    risk_gauge_html = _risk_gauge_html(breach_risk)
+
     with col_a:
-        st.markdown("""
-        <div class="metric-card" style="min-height: 320px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:0.8rem; font-size:0.9rem;">🎯 Complaint Type & Sub-Type</div>
+        st.markdown(f"""
+        <div class="metric-card" style="min-height:360px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">🎯 Complaint Type & Sub-Type</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.4rem;">Top Complaint Types</div>
+          {type_bars_html}
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin:1rem 0 0.4rem 0;">Sub-Type Breakdown</div>
+          {subtype_bars_html}
+        </div>
         """, unsafe_allow_html=True)
-        st.markdown(_conf_bars(result["complaint_type"], "#2563eb"), unsafe_allow_html=True)
-        st.markdown("<div style='margin-top:1rem;'></div>", unsafe_allow_html=True)
-        st.markdown(_conf_bars(result["complaint_sub_type"], "#4f46e5"), unsafe_allow_html=True)
-        st.markdown("</div>", unsafe_allow_html=True)
 
     with col_b:
-        st.markdown("""
-        <div class="metric-card" style="min-height: 320px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:0.8rem; font-size:0.9rem;">🏢 Office Routing Candidates</div>
-        """, unsafe_allow_html=True)
-        st.markdown(_conf_bars(result["office_routing"], "#059669"), unsafe_allow_html=True)
-        st.markdown("""
-          <div style="margin-top:1.5rem; font-size:0.8rem; color:#64748b; line-height:1.4;">
+        st.markdown(f"""
+        <div class="metric-card" style="min-height:360px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">🏢 Office Routing Candidates</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.4rem;">Assigned Departments</div>
+          {office_bars_html}
+          <div style="margin-top:1.8rem; font-size:0.8rem; color:#64748b; line-height:1.5; background:#f8fafc; padding:0.75rem; border-radius:8px; border:1px solid #e2e8f0;">
             Routed based on regional section jurisdiction and historical resolution patterns with <strong>98.8% accuracy</strong>.
           </div>
         </div>
@@ -482,17 +449,16 @@ def render_results_page():
 
     with col_c:
         st.markdown(f"""
-        <div class="metric-card" style="min-height: 320px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:0.8rem; font-size:0.9rem;">⏱ SLA & Deadline Risk Analysis</div>
-        """, unsafe_allow_html=True)
-        st.markdown(_risk_gauge(breach_risk), unsafe_allow_html=True)
-        st.markdown(f"""
+        <div class="metric-card" style="min-height:360px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">⏱ SLA & Deadline Risk Analysis</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.2rem;">Breach Risk Index</div>
+          {risk_gauge_html}
           <div style="margin-top:1rem; padding:0.75rem; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; font-size:0.8rem;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
               <span style="color:#64748b;">Est. Resolution:</span>
               <span style="color:#0f172a; font-weight:600;">{result['resolution_hours']:.1f} hrs</span>
             </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.3rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
               <span style="color:#64748b;">Statutory SLA:</span>
               <span style="color:#0f172a; font-weight:600;">{int(sla_hours)} hrs</span>
             </div>
