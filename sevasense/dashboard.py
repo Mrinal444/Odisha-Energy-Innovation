@@ -43,9 +43,26 @@ st.markdown("""
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 14px;
-        padding: 2rem 2.2rem;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
+        padding: 2.2rem 2.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
         margin-bottom: 1.5rem;
+    }
+
+    /* Primary Button — Modern Electric Indigo */
+    button[kind="primary"] {
+        background-color: #2563eb !important;
+        border-color: #2563eb !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        padding: 0.6rem 1.5rem !important;
+        box-shadow: 0 1px 2px 0 rgba(37, 99, 235, 0.2) !important;
+        transition: all 0.2s ease !important;
+    }
+    button[kind="primary"]:hover {
+        background-color: #1d4ed8 !important;
+        border-color: #1d4ed8 !important;
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3) !important;
     }
 
     .metric-card {
@@ -270,8 +287,6 @@ def render_intake_page():
     """, unsafe_allow_html=True)
 
     with st.container():
-        st.markdown('<div class="intake-card">', unsafe_allow_html=True)
-
         col1, col2 = st.columns(2, gap="large")
 
         with col1:
@@ -426,22 +441,22 @@ def render_results_page():
 
     with col_a:
         st.markdown(f"""
-        <div class="metric-card" style="min-height:360px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">🎯 Complaint Type & Sub-Type</div>
-          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.4rem;">Top Complaint Types</div>
+        <div class="metric-card" style="min-height:380px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.95rem;">🎯 Complaint Type & Sub-Type</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.5rem;">Top Complaint Types</div>
           {type_bars_html}
-          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin:1rem 0 0.4rem 0;">Sub-Type Breakdown</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin:1.2rem 0 0.5rem 0;">Sub-Type Breakdown</div>
           {subtype_bars_html}
         </div>
         """, unsafe_allow_html=True)
 
     with col_b:
         st.markdown(f"""
-        <div class="metric-card" style="min-height:360px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">🏢 Office Routing Candidates</div>
-          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.4rem;">Assigned Departments</div>
+        <div class="metric-card" style="min-height:380px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.95rem;">🏢 Office Routing Candidates</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.5rem;">Assigned Departments</div>
           {office_bars_html}
-          <div style="margin-top:1.8rem; font-size:0.8rem; color:#64748b; line-height:1.5; background:#f8fafc; padding:0.75rem; border-radius:8px; border:1px solid #e2e8f0;">
+          <div style="margin-top:2.2rem; font-size:0.8rem; color:#64748b; line-height:1.5; background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
             Routed based on regional section jurisdiction and historical resolution patterns with <strong>98.8% accuracy</strong>.
           </div>
         </div>
@@ -449,11 +464,11 @@ def render_results_page():
 
     with col_c:
         st.markdown(f"""
-        <div class="metric-card" style="min-height:360px;">
-          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.9rem;">⏱ SLA & Deadline Risk Analysis</div>
-          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.2rem;">Breach Risk Index</div>
+        <div class="metric-card" style="min-height:380px;">
+          <div style="font-weight:600; color:#0f172a; margin-bottom:1rem; font-size:0.95rem;">⏱ SLA & Deadline Risk Analysis</div>
+          <div style="font-size:0.75rem; text-transform:uppercase; color:#64748b; font-weight:600; margin-bottom:0.3rem;">Breach Risk Index</div>
           {risk_gauge_html}
-          <div style="margin-top:1rem; padding:0.75rem; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; font-size:0.8rem;">
+          <div style="margin-top:1.2rem; padding:0.85rem; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; font-size:0.8rem;">
             <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
               <span style="color:#64748b;">Est. Resolution:</span>
               <span style="color:#0f172a; font-weight:600;">{result['resolution_hours']:.1f} hrs</span>
